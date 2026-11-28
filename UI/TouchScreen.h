@@ -7,7 +7,7 @@
 
 #ifndef _ADAFRUIT_TOUCHSCREEN_H_
 #define _ADAFRUIT_TOUCHSCREEN_H_
-//#include <stdint.h>    // notsure we need this
+#include <stdint.h>
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
 #include "hardware/adc.h"
@@ -35,7 +35,7 @@
 #define RXPLATE 275
 
 struct TSPoint {
-  int16_t x, y, z;
+    int16_t x, y, z;
 };
 
 void setTSPoint(struct TSPoint * p, int16_t x0, int16_t y0, int16_t z0);

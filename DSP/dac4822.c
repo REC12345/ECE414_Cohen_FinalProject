@@ -31,7 +31,7 @@ void write_dac4822(uint16_t val)
 {
     uint16_t DAC_data_1;
     // Mask with DAC control bits
-    DAC_data_1 = (DAC_config_chan_A | (val & 0xffff));
+    DAC_data_1 = (DAC_config_chan_A | (val & 0x0fff));
 
     // SPI write (no spinlock b/c of SPI buffer)
     spi_write16_blocking(SPI_PORT, &DAC_data_1, 1);

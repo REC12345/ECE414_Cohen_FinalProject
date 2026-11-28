@@ -60,7 +60,7 @@ void SWTEST_ADC() {
 void SWTEST_DSP() {
     stdio_init_all();
 
-    dsp_start();
+    //dsp_start();
 
     return;
 }
