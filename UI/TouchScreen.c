@@ -8,9 +8,6 @@
 // (c) ladyada / adafruit
 // Code under MIT License
 
-#include "stdio.h"
-#include "pico/stdlib.h"
-#include "hardware/gpio.h"
 #include "TouchScreen.h"
 #include "../DSP/dsp_controller.h" // for access to the shared adc
 

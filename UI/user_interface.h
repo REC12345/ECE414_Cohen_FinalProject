@@ -9,10 +9,8 @@
 void user_interface_init();
 
 // returns the button corresponding to the given coordinates
-char which_button(uint16_t x, uint16_t y);
-
-// underlines the selected button
-void underline_button(char button);
+// toggles the highlight of the pressed button
+int8_t select_button(uint16_t x, uint16_t y);
 
 // for debugging only: display text on the screen
 void debug_display(char *message);

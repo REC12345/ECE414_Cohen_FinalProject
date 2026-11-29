@@ -8,6 +8,7 @@
 
 //#include "tests.c" // used for testing only
 
+
 // initializes various modules used by the program
 void initialize() {
     stdio_init_all();
@@ -27,11 +28,10 @@ int main(void) {
     // press coordinates
     uint16_t x;
     uint16_t y;
-    char button = 'n'; // no button pressed initially
 
     // setup timer
     uint32_t ta1, ta2;
-    const uint32_t TS_PERIOD_MS = 20;
+    const uint32_t TS_PERIOD_MS = 25;
     ta1 = timer_read();
 
     // main loop
@@ -41,29 +41,13 @@ int main(void) {
             // tick functions
             debounce_ts_tick();
 
-            // get button press and underline selected button
-            debounce_ts_pressed(&x, &y);
-            button = which_button(x, y);
-            underline_button(button);
-
-            // turn on effect (there is probably a better way to do this)
-            switch (button) {
-                case 'A': {
-                    toggle_effect(0);
-                    break;
-                }
-                case 'B': {
-                    toggle_effect(1);
-                    break;
-                }
-                case 'C': {
-                    toggle_effect(2);
-                    break;
-                }
-                default: break;
+            // get button press, highlight selected button, toggle corresponding effect
+            if (debounce_ts_pressed(&x, &y)) {
+                toggle_effect(select_button(x, y));
             }
 
             ta1 = ta2;
         }
     }
 }
+

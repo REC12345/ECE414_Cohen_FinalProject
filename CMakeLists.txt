@@ -15,7 +15,6 @@ add_executable(ECE414_Cohen_FinalProject
     UI/TFTMaster.c
     DSP/dac4822.c
     DSP/signal_generator.c
-    DSP/adc_control.c
     DSP/dsp_controller.c
     DSP/dsp_effects.c
 )
@@ -31,7 +30,6 @@ target_link_libraries(ECE414_Cohen_FinalProject
     hardware_adc
     hardware_spi
     hardware_timer
-    hardware_pwm
     pico_bootsel_via_double_reset
 )
 
