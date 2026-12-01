@@ -19,7 +19,7 @@
 // MWatkins: With parallel communication found 3 samples more reliable
 
 #define NUMSAMPLES 3
-#define SETTLE_US 20 // allows the panel voltage to settle after switching pins
+#define SETTLE_US 20 // allows the panel voltage to settle after switching pins, prevents weird stuff from happening
 
 #if (NUMSAMPLES > 2)
 static void insert_sort(int array[], uint8_t size) {
@@ -59,8 +59,8 @@ void getPoint(struct TSPoint * p) {
     gpio_init(YMbit);
     gpio_set_dir(YMbit,false);  // set YM as input (high impedance
     adc_gpio_init(YPbit);       // set YP as analog input
-    drive_pin(XPbit, 1); // drive H on XP
-    drive_pin(XMbit, 0); // drive L on XM
+    drive_pin(XPbit, 1);        // drive H on XP
+    drive_pin(XMbit, 0);        // drive L on XM
     sleep_us(SETTLE_US);
   
     for (i=0; i<NUMSAMPLES; i++) {
@@ -79,8 +79,8 @@ void getPoint(struct TSPoint * p) {
     gpio_init(XPbit);
     gpio_set_dir(XPbit,false);  // set XP as input (high impedance
     adc_gpio_init(XMbit);       // set XM as analog input
-    drive_pin(YPbit, 1); // drive H on YP
-    drive_pin(YMbit, 0); // drive L on YM
+    drive_pin(YPbit, 1);        // drive H on YP
+    drive_pin(YMbit, 0);        // drive L on YM
     sleep_us(SETTLE_US);
      
     for (i=0; i<NUMSAMPLES; i++) {
@@ -93,6 +93,7 @@ void getPoint(struct TSPoint * p) {
 #if NUMSAMPLES == 2
     if (samples[0] != samples[1]) { valid = 0; }
 #endif
+
     y = (4095-samples[NUMSAMPLES/2]);
 
     // Now read the "z" value
@@ -100,8 +101,8 @@ void getPoint(struct TSPoint * p) {
     drive_pin(YMbit, 1); // Set Y- to VCC
 
     // Make X- and Y+ analog inputs
-    adc_gpio_init(XMbit);     
-    adc_gpio_init(YPbit);   
+    adc_gpio_init(XMbit);  // set XM as analog input
+    adc_gpio_init(YPbit);  // set YP as analog input 
     sleep_us(SETTLE_US);
 
     int z1 = shared_adc_read(XMchan);

@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <math.h>
 
 #define SAMPLE_RATE_HZ 40000
 
@@ -19,26 +20,58 @@ typedef struct {
 // Processes the effects in the given effect chain.
 float effects_process(const effect_t *chain, size_t count, float sample);
 
-
 // -------- Effects --------
+// used by tremolo and vibrato
+enum LFO_Waveform {
+    TRIANGLE,
+    SQUARE,
+    SLOPED_SQUARE,
+    SINE
+};
+
 // Distortion
+enum Distortion_Type {
+    HARD_CLIPPING,
+    SOFT_CLIPPING,
+    SOFT_CLIPPING_EXP,
+    FULL_WAVE_RECTIFIER,
+    HALF_WAVE_RECTIFIER
+};
 typedef struct {
-    float drive;    
-    float level;    // 0 - 1
+    float gain;     
+    float level;    // 0 - 1, helps make sure output isn't too loud
+    uint8_t distortion_type;
 } distortion_t;
 
 float distortion_process(float in, void *state);
 
 // Tremolo
 typedef struct {
-    float rate_hz;  // tremolo speed
-    float depth;    // 0 - 1
+    float frequency;  // tremolo speed
+    float depth;      // 0 - 1
     float phase;
+    uint8_t tremolo_waveform;
 } tremolo_t;
 
 float tremolo_process(float in, void *state);
 
+// Vibrato
+typedef struct {
+    uint32_t num_samples;
+    float *delay_data;
+    uint32_t delay_buf_length;
+    int dpw;
+    float phase;
+    float inverse_sample_rate;
+    float frequency; // vibrato speed
+    float sweep_width; // vibrato depth
+    uint8_t vibrato_waveform;
+} vibrato_t;
+
+float vibrato_process(float in, void *state);
+
 // Delay
+/* 
 typedef struct {
     int16_t *buffer;        // delay memory
     size_t buffer_len;      
@@ -49,5 +82,6 @@ typedef struct {
 } delay_fx_t;
 
 float delay_process(float in, void *state);
+*/
 
 #endif

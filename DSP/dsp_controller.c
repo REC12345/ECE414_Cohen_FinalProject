@@ -16,13 +16,27 @@ static volatile uint16_t aux_result;
 
 /* ---------------- Effect Settings ---------------- */
 static distortion_t distortion = {
-    .drive = 5.0f, 
-    .level = 0.8f 
+    .gain = 5.0f, 
+    .level = 0.8f,
+    .distortion_type = SOFT_CLIPPING
 };
 static tremolo_t tremolo = {
-    .rate_hz = 5.0f, 
-    .depth = 0.6f 
+    .frequency = 5.0f, 
+    .depth = 1.0f,
+    .tremolo_waveform = TRIANGLE
 };
+static float vibrato_memory[SAMPLE_RATE_HZ];
+static vibrato_t vibrato = {
+    .num_samples = SAMPLE_RATE_HZ * 3 / 10,
+    .delay_data = vibrato_memory,
+    .delay_buf_length = SAMPLE_RATE_HZ,
+    .dpw = 0,
+    .inverse_sample_rate = (float) 1 / SAMPLE_RATE_HZ,
+    .frequency = 2.5f,
+    .sweep_width = 0.008f,
+    .vibrato_waveform = SINE
+};
+/*
 static int16_t delay_memory[SAMPLE_RATE_HZ];
 static delay_fx_t delay = {
     .buffer = delay_memory,
@@ -31,6 +45,7 @@ static delay_fx_t delay = {
     .feedback = 0.4f,
     .mix = 0.35f,
 };
+*/
 
 static effect_t chain[] = {
     {
@@ -42,18 +57,18 @@ static effect_t chain[] = {
         &tremolo, 
         false
     }, {
-        delay_process, 
-        &delay, 
+        vibrato_process, 
+        &vibrato, 
         false
     },
 };
 #define CHAIN_LENGTH (sizeof chain / sizeof chain[0])
 
 void toggle_effect(uint8_t i) {
-    if (!chain[i].enabled && chain[i].state == &delay) {
-        memset(delay_memory, 0, sizeof delay_memory); // prevents previous audio from being played from delay memory
-        __dmb();
-    }
+    //if (!chain[i].enabled && chain[i].state == &delay) {
+    //    memset(delay_memory, 0, sizeof delay_memory); // prevents previous audio from being played from delay memory
+    //    __dmb();
+    //}
 
     chain[i].enabled = !chain[i].enabled;
 }

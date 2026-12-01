@@ -38,7 +38,6 @@ int main(void) {
     while(1) {
         ta2 = timer_read();
         if (timer_elapsed_ms(ta1, ta2) > TS_PERIOD_MS) {
-            // tick functions
             debounce_ts_tick();
 
             // get button press, highlight selected button, toggle corresponding effect
