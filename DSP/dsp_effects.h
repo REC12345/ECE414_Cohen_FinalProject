@@ -38,37 +38,46 @@ enum Distortion_Type {
     HALF_WAVE_RECTIFIER
 };
 typedef struct {
-    float gain;     
-    float level;    // 0 - 1, helps make sure output isn't too loud
-    uint8_t distortion_type;
+    const float gain;     
+    const float level;    // 0 - 1, helps make sure output isn't too loud
+    const uint8_t distortion_type;
 } distortion_t;
 
 float distortion_process(float in, void *state);
 
 // Tremolo
 typedef struct {
-    float frequency;  // tremolo speed
-    float depth;      // 0 - 1
+    const float frequency;  // tremolo speed
+    const float depth;      // 0 - 1
     float phase;
-    uint8_t tremolo_waveform;
+    const uint8_t tremolo_waveform;
 } tremolo_t;
 
 float tremolo_process(float in, void *state);
 
 // Vibrato
 typedef struct {
-    uint32_t num_samples;
+    const uint32_t num_samples;
     float *delay_data;
-    uint32_t delay_buf_length;
+    const uint32_t delay_buf_length;
     int dpw;
     float phase;
-    float inverse_sample_rate;
-    float frequency; // vibrato speed
-    float sweep_width; // vibrato depth
-    uint8_t vibrato_waveform;
+    const float inverse_sample_rate;
+    const float frequency; // vibrato speed
+    const float sweep_width; // vibrato depth
+    const uint8_t vibrato_waveform;
 } vibrato_t;
 
 float vibrato_process(float in, void *state);
+
+// Bitcrusher - noisy (its a feature bc its "dithering")
+typedef struct {
+    const uint8_t bit_depth; // shouldn't be greater than 12 (no point as this is a bit reduction effect)
+    const uint16_t sample_frequency;
+} bitcrusher_t;
+
+float bitcrusher_process(float in, void *state);
+
 
 // Delay
 /* 

@@ -13,6 +13,7 @@ add_executable(ECE414_Cohen_FinalProject
     UI/user_interface.c
     UI/TouchScreen.c
     UI/TFTMaster.c
+    UI/glcdfont.c
     DSP/dac4822.c
     DSP/signal_generator.c
     DSP/dsp_controller.c

@@ -2,10 +2,6 @@
 
 #include "dsp_effects.h"
 
-// a helper function that keeps x in a given range
-static inline float clampf(float x, float x_min, float x_max) {
-    return x < x_min ? x_min : (x > x_max ? x_max : x);
-}
 
 // returns an LFO with a given phase and waveform
 // taken from Audio Effects textbook
@@ -156,6 +152,23 @@ float vibrato_process(float in, void *state) {
     // the only component of the output (no mixing with the 
     // dry signal)
     return interpolated_sample;
+}
+
+// very noisy
+float bitcrusher_process(float in, void *state) {
+    bitcrusher_t *b = state;
+    const float midscale = (float) powf(2, b->bit_depth) / 2;
+
+    // convert to "digital" signal
+    int32_t digital_in = (int32_t)(in * midscale + midscale);
+    if (digital_in < 0) {
+        digital_in = 0;
+    } else if (digital_in > 2*midscale) {
+        digital_in = 2*midscale;
+    }
+
+    // convert back to "analog" signal
+    return ((float)digital_in - midscale) * (1.0f / midscale);
 }
 
 /*

@@ -36,6 +36,9 @@ static vibrato_t vibrato = {
     .sweep_width = 0.008f,
     .vibrato_waveform = SINE
 };
+static bitcrusher_t bitcrusher = {
+    .bit_depth = 4,
+};
 /*
 static int16_t delay_memory[SAMPLE_RATE_HZ];
 static delay_fx_t delay = {
@@ -49,10 +52,15 @@ static delay_fx_t delay = {
 
 static effect_t chain[] = {
     {
+        bitcrusher_process,
+        &bitcrusher,
+        false
+    },
+    /*{
         distortion_process, 
         &distortion, 
         false
-    }, {
+    },*/ {
         tremolo_process, 
         &tremolo, 
         false
